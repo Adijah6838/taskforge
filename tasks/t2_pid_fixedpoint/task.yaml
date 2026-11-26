@@ -1,0 +1,18 @@
+id: t2_pid_fixedpoint
+title: "Embedded Fixed-Point PID Controller"
+domain: embedded/systems
+difficulty: hard
+language: cpp
+timeout_sec: 60
+env:
+  dockerfile: Dockerfile
+  deterministic: true
+entrypoint: "bash -c 'g++ -std=c++17 -fsanitize=address,undefined -fno-sanitize-recover=all -Wall -Werror -I/work/solution /work/solution/pid.cpp /work/tests/public/test_public.cpp /work/tests/hidden/test_hidden.cpp -o /tmp/test_runner && /tmp/test_runner'"
+files_visible_to_solver: [starter/, prompt.md, tests/public/]
+files_hidden: [tests/hidden/, reference/, mutants/]
+rubric:
+  - {id: correctness_public,  weight: 0.20, source: tests/public}
+  - {id: correctness_hidden,  weight: 0.40, source: tests/hidden}
+  - {id: safety_checks,       weight: 0.20, source: sanitizers}
+  - {id: deterministic_trace, weight: 0.20, source: tests/hidden/test_hidden.cpp}
+failure_modes: [float_usage, integer_overflow, windup, derivative_kick]

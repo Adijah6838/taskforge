@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# Node / TypeScript
+node_modules/
+dist/
+
+# Rust
+target/
+
+# Go
+*.exe
+*.dll
+*.so
+
+# Java
+*.class
+target/
+.gradle/
+build/
+
+# C++
+*.o
+*.exe
+build/
+
+# Docker & Env
+.env
+*.egg-info/
+*.egg-info/

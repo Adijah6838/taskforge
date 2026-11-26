@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskforge"
+version = "0.1.0"
+description = "A Polyglot Benchmark Task Factory & AI-Solution Reviewer"
+requires-python = ">=3.9"
+dependencies = [
+    "pyyaml",
+    "numpy",
+    "pytest",
+    "pytest-json-report",
+]
+
+[project.scripts]
+taskforge = "taskforge.cli:main"
+
+[tool.setuptools]
+packages = ["taskforge"]

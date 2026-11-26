@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TaskForge Task",
+  "type": "object",
+  "required": ["id", "title", "domain", "difficulty", "language", "timeout_sec", "env", "entrypoint", "files_visible_to_solver", "files_hidden", "rubric", "failure_modes"],
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "domain": { "type": "string" },
+    "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+    "language": { "type": "string" },
+    "timeout_sec": { "type": "integer" },
+    "env": {
+      "type": "object",
+      "required": ["dockerfile", "deterministic"],
+      "properties": {
+        "dockerfile": { "type": "string" },
+        "deterministic": { "type": "boolean" }
+      }
+    },
+    "entrypoint": { "type": "string" },
+    "files_visible_to_solver": { "type": "array", "items": { "type": "string" } },
+    "files_hidden": { "type": "array", "items": { "type": "string" } },
+    "rubric": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "weight", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "weight": { "type": "number" },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "failure_modes": { "type": "array", "items": { "type": "string" } }
+  }
+}

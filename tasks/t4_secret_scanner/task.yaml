@@ -1,0 +1,19 @@
+id: t4_secret_scanner
+title: "Secret Scanner: High-Entropy & Pattern Detection"
+domain: security/devtools
+difficulty: hard
+language: rust
+timeout_sec: 120
+env:
+  dockerfile: Dockerfile
+  deterministic: true
+entrypoint: "cargo test --release"
+files_visible_to_solver: [starter/, prompt.md, tests/public/]
+files_hidden: [tests/hidden/, reference/, mutants/]
+rubric:
+  - {id: correctness_public,  weight: 0.20, source: tests/public}
+  - {id: correctness_hidden,  weight: 0.40, source: tests/hidden}
+  - {id: precision_recall,    weight: 0.20, source: tests/hidden/test_corpus.py}
+  - {id: performance,         weight: 0.10, source: tests/hidden/test_perf.py}
+  - {id: unicode_safety,      weight: 0.10, source: tests/hidden/test_unicode.py}
+failure_modes: [hardcoded_outputs, catastrophic_backtracking, panics_on_unicode, false_positives]

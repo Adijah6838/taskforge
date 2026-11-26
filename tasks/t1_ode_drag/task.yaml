@@ -1,0 +1,19 @@
+id: t1_ode_drag
+title: "Projectile with quadratic drag: adaptive ODE integrator"
+domain: aerospace/scientific-computing
+difficulty: hard
+language: python
+timeout_sec: 60
+env:
+  dockerfile: Dockerfile
+  deterministic: true
+entrypoint: "python -m pytest -q --json-report --json-report-file=/out/report.json"
+files_visible_to_solver: [starter/, prompt.md, tests/public/]
+files_hidden: [tests/hidden/, reference/, mutants/]
+rubric:
+  - {id: correctness_public,  weight: 0.20, source: tests/public}
+  - {id: correctness_hidden,  weight: 0.35, source: tests/hidden}
+  - {id: numerical_accuracy,  weight: 0.20, source: tests/hidden/test_convergence.py}
+  - {id: robustness_edge,     weight: 0.15, source: tests/hidden/test_edge.py}
+  - {id: anti_hardcoding,     weight: 0.10, source: metamorphic}
+failure_modes: [wrong_order_of_accuracy, unstable_step_control, hardcoded_outputs, ignores_edge_cases, unit_error, timeout]

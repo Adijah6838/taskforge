@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TaskForge Result",
+  "type": "object",
+  "required": ["task", "candidate", "passed", "failed", "errors", "duration_s", "timed_out"],
+  "properties": {
+    "task": { "type": "string" },
+    "candidate": { "type": "string" },
+    "passed": { "type": "integer" },
+    "failed": { "type": "integer" },
+    "errors": { "type": "array", "items": { "type": "string" } },
+    "duration_s": { "type": "number" },
+    "timed_out": { "type": "boolean" },
+    "score": { "type": "number", "minimum": 0, "maximum": 1 },
+    "diagnosis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["mode", "explanation"],
+        "properties": {
+          "mode": { "type": "string" },
+          "explanation": { "type": "string" }
+        }
+      }
+    }
+  }
+}

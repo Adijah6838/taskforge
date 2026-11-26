@@ -1,0 +1,11 @@
+[package]
+name = "mutant_2_panic"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "t4_secret_scanner"
+path = "src/lib.rs"
+
+[dependencies]
+regex = "1"
