@@ -1,0 +1,18 @@
+id: t3_kalman_1d
+title: "1D Kalman Filter with Sensor Dropout"
+domain: control/estimation
+difficulty: hard
+language: java
+timeout_sec: 120
+env:
+  dockerfile: Dockerfile
+  deterministic: true
+entrypoint: "bash -c 'cp -r /work/solution /tmp/solution && cp -r /work/tests/hidden/* /tmp/solution/src/test/java/taskforge/ && cd /tmp/solution && mvn test -B'"
+files_visible_to_solver: [starter/, prompt.md, tests/public/]
+files_hidden: [tests/hidden/, reference/, mutants/]
+rubric:
+  - {id: correctness_public,  weight: 0.20, source: tests/public}
+  - {id: correctness_hidden,  weight: 0.40, source: tests/hidden}
+  - {id: rmse_bound,          weight: 0.20, source: tests/hidden/RmseTest.java}
+  - {id: dropout_handling,    weight: 0.20, source: tests/hidden/DropoutTest.java}
+failure_modes: [covariance_not_updated, q_r_swapped, wrong_gain, propagates_nan]
